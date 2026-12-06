@@ -6,7 +6,7 @@ Please report security problems privately, not in a public issue: use **Report a
 
 ## Supported versions
 
-Fixes go to `main`, which is what the live app (https://scam-shield-one-topaz.vercel.app) runs. Older commits aren't patched.
+Fixes go to `main`, which is what the live app (https://is-it-a-scam.vercel.app) runs. Older commits aren't patched.
 
 ## Results
 

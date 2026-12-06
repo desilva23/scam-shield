@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-3.5%20Flash-4285f4)
 
-**Live:** https://scam-shield-one-topaz.vercel.app
+**Live:** https://is-it-a-scam.vercel.app
 
 Paste a suspicious message, email, link or chat. Scam Shield tells you how risky it is, shows exactly which words gave it away, and says what to do next, including what to do if you already clicked, paid or shared a code.
 
