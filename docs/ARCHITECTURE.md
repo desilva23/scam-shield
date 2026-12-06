@@ -1,6 +1,6 @@
 # Architecture
 
-Scam Shield is one Next.js page and one API endpoint. A deterministic rule engine decides the risk; Google Gemini explains it and may add red flags it can quote. The browser never talks to Gemini.
+Scam Shield is one Next.js page and one API endpoint, plus `GET /api/health`. A deterministic rule engine decides the risk; Google Gemini explains it and may add red flags it can quote. The browser never talks to Gemini.
 
 ```mermaid
 flowchart LR

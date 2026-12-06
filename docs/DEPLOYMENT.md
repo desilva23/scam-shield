@@ -25,6 +25,7 @@ Without Redis the app still works; each server instance then keeps its own rate 
 ## Checks after a deploy
 
 ```bash
+curl -s https://<live>/api/health   # {"ok":true,"ai":"gemini"} when the key is set
 curl -sI https://<live>/ | grep -iE "content-security|strict-transport|permissions-policy"
 curl -s -X POST https://<live>/api/analyze -H "content-type: application/json" \
   -d '{"text":"Share the OTP now","kind":"auto"}' | head -c 200

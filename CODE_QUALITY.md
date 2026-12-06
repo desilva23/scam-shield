@@ -21,7 +21,7 @@ Measured on 6 December 2026. Every row is enforced by a tool that fails CI, not 
 - **Knowledge is data.** Phrases, brands, weights, advice and recovery steps live in `*.data.ts` files, so adding a scam pattern is a data change with a data test (`tests/domain/data.test.ts`).
 - **Parse, don't cast.** One set of Zod schemas (`src/lib/contracts.ts`) validates the request on the server, describes the JSON Gemini must return, re-checks Gemini's reply, and validates the reply again in the browser.
 - **Typed errors.** A closed set of codes (`src/lib/api-errors.ts`) shared by server and browser; no free text on the wire.
-- **One way to do each thing.** One provider (Google Gemini via `@google/genai`), one endpoint, one typed client function, one route factory, one settings module, one deploy target.
+- **One way to do each thing.** One provider (Google Gemini via `@google/genai`), one analysis endpoint (plus a read-only health check), one typed client function, one route factory, one settings module, one deploy target.
 - **Comments say why.** Each module opens with the reason it exists; decisions are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 Where to look: `src/lib/domain/verdict.ts`, `src/lib/domain/links.ts`, `src/lib/client/api.ts`, `src/lib/server/ai-route.ts`, `eslint.config.mjs`, `tests/quality/hygiene.test.ts`, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

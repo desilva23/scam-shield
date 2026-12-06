@@ -28,4 +28,4 @@ The lowest level is "Low risk: no common scam signals found. Still verify anythi
 
 ## 7. One provider, one endpoint, one deploy target
 
-Google Gemini through Google's official `@google/genai` SDK, one `POST /api/analyze`, and Vercel. Fewer moving parts make the behaviour easy to test and the code easy to read.
+Google Gemini through Google's official `@google/genai` SDK, one `POST /api/analyze` (plus a read-only `GET /api/health`), and Vercel. Fewer moving parts make the behaviour easy to test and the code easy to read.
