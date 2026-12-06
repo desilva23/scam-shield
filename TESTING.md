@@ -1,6 +1,6 @@
 # Testing
 
-**189 unit tests and 14 browser tests. 100% coverage** of statements, branches, functions and lines in `src/`, enforced in CI.
+**190 unit tests and 14 browser tests. 100% coverage** of statements, branches, functions and lines in `src/`, enforced in CI.
 
 - Unit tests run in Node and jsdom (Vitest, Testing Library, axe), driven by roles and labels.
 - Browser tests run Playwright against the production build with AI off, and fail on any console error or CSP violation.

@@ -10,7 +10,7 @@
 | Hygiene | Vitest (node) | 1 file | The project's rules as tests (see below) |
 | Browser | Playwright (Chromium) | 14 tests | Journeys, keyboard use, axe in light and dark, 320 px reflow, CSP nonces, headers, injected markup, pasted HTML, API refusals |
 
-**189 unit tests and 14 browser tests.** Coverage is **100%** of statements, branches, functions and lines in `src/`, and CI fails below that (`vitest.config.mts`).
+**190 unit tests and 14 browser tests.** Coverage is **100%** of statements, branches, functions and lines in `src/`, and CI fails below that (`vitest.config.mts`).
 
 ## Edge cases with their own tests
 

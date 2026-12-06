@@ -60,7 +60,7 @@ export function Verdict({ analysis, note }: Readonly<VerdictProps>) {
       </p>
       <RiskScale score={score} />
       <p className="verdict-meta">
-        Checked as {CHECKED_AS[kind]}. {note}
+        {CHECKED_AS[kind]} {note}
         {masked > 0 && ` ${plural(masked, "personal number")} masked before AI analysis.`}
       </p>
     </header>

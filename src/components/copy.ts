@@ -12,10 +12,10 @@ export const KIND_LABELS: Record<KindChoice, string> = {
 };
 
 export const CHECKED_AS: Record<ContentKind, string> = {
-  message: "a message",
-  email: "an email",
-  link: "a link",
-  conversation: "a call or chat",
+  message: "Checked as a message.",
+  email: "Checked as an email.",
+  link: "Checked as a link.",
+  conversation: "Checked as a call or chat.",
 };
 
 /** "1 red flag", "3 red flags". */

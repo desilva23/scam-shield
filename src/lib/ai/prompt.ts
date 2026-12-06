@@ -31,7 +31,7 @@ export const SYSTEM_PROMPT = [
   "- actions are up to three concrete steps per list, for this exact situation. Never include",
   "  phone numbers, email addresses or links: the app adds the official helpline and reporting",
   "  sites itself.",
-  "- Values such as [code], [card number] or [Aadhaar number] were masked for privacy.",
+  "- Values like [code], [card number] or [Aadhaar number] were masked for privacy.",
 ].join("\n");
 
 /** Strips angle brackets, so the text can't end the <content> fence early. */
