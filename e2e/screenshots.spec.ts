@@ -1,7 +1,9 @@
 import type { Page } from "@playwright/test";
 import { checkSample, expect, test } from "./fixtures";
 
-// Regenerates the README screenshots from the production build: `npx playwright test screenshots`.
+// Regenerates the README screenshots from the production build, with AI off:
+// `SCREENSHOTS=1 npx playwright test screenshots`. Off by default, so a test run never
+// replaces the committed images, which were taken on the live site with Gemini on.
 const SHOTS = "docs/screenshots";
 
 test.use({ viewport: { width: 1280, height: 860 } });

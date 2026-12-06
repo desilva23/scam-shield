@@ -6,6 +6,8 @@ const baseURL = `http://127.0.0.1:${String(port)}`;
 /** Browser tests against the production build. `npm run test:e2e` builds first. */
 export default defineConfig({
   testDir: "e2e",
+  // The README images are committed from the live site; they are retaken only on request.
+  testIgnore: process.env.SCREENSHOTS ? [] : ["screenshots.spec.ts"],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
