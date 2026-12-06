@@ -1,7 +1,7 @@
 import { axeViolations, checkSample, expect, test } from "./fixtures";
 
 for (const colorScheme of ["light", "dark"] as const) {
-  test(`passes every axe rule in the ${colorScheme} theme, before and after a check`, async ({
+  test(`passes every axe rule with the browser set to ${colorScheme}, before and after a check`, async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme });

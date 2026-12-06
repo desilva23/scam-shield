@@ -1,6 +1,6 @@
 # Accessibility
 
-Target: WCAG 2.2 AA. Checked by axe in component tests (jsdom) and in Chromium for both colour schemes, before and after a check.
+Target: WCAG 2.2 AA. Checked by axe in component tests (jsdom) and in Chromium with the browser set to light and to dark, before and after a check. The design itself is dark in both.
 
 | Need | How it's met | Checked by |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Target: WCAG 2.2 AA. Checked by axe in component tests (jsdom) and in Chromium f
 | Keyboard | Native controls only: radio groups for the type and for "Already responded?", buttons, a textarea. The scrolling specimen is focusable | `e2e/journey.spec.ts` ("works from the keyboard alone") |
 | Forms | Every control has a visible label; the type pickers are fieldsets with legends; an empty check shows an error linked by `aria-describedby` with `aria-invalid` | `tests/ui/scam-shield.test.tsx` |
 | Evidence | Highlighted phrases are `<mark>`; their numbers are hidden from screen readers and replaced by "(red flag 2)" text | `tests/ui/result-parts.test.tsx` |
-| Contrast | Every text pair meets AA in light and dark; `prefers-contrast: more` darkens secondary text and borders | axe in `e2e/quality.spec.ts` |
+| Contrast | Every text pair meets AA on the dark surface it sits on; `prefers-contrast: more` removes the glows and brightens secondary text and borders | axe in `e2e/quality.spec.ts` |
 | Forced colours | Bands, markers and highlights switch to system colours (`Mark`, `CanvasText`) | `src/app/styles/*.css` |
 | Motion | One transition (the score marker); off under `prefers-reduced-motion` | `src/app/styles/base.css` |
 | Reflow and targets | No horizontal scroll at 320 px; buttons are at least 44 px tall, chips at least 36 px | `e2e/quality.spec.ts` |

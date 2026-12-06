@@ -23,12 +23,13 @@ describe("app shell", () => {
     expect(html).toContain('<html lang="en-IN" class="font-text font-mono">');
     expect(html).toContain('<a class="skip-link" href="#main">Skip to the checker</a>');
     expect(metadata.title).toBe("Scam Shield: is this message a scam?");
-    expect(viewport.themeColor).toHaveLength(2);
+    expect(viewport).toEqual({ colorScheme: "dark", themeColor: "#0b0e14" });
   });
 
   it("renders the header, the checker and the footer with the official helpline", async () => {
     const html = renderToStaticMarkup(await Home());
-    expect(html).toContain("<h1>Is this a scam?");
+    expect(html).toContain("<h1>Is this message a scam?</h1>");
+    expect(html).toContain("Explained by Google Gemini");
     expect(html).toContain('<main id="main" tabindex="-1">');
     expect(html).toContain('href="tel:1930"');
   });

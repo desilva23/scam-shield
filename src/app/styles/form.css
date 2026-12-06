@@ -1,66 +1,98 @@
-/* The checker form: stays in view on wide screens while the result is read. */
+/* The checker: one search-style box with a toolbar, then the examples. */
 
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
-  gap: 2rem;
-  align-items: start;
+  gap: 1.75rem;
 }
 
 .check-form {
-  position: sticky;
-  top: 1rem;
   display: grid;
-  gap: 1.1rem;
-  padding: var(--gap);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  gap: 1.25rem;
 }
 
-.check-form h2 {
-  font-size: var(--step-1);
+.query-box {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 0.9rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px oklch(60% 0.22 293 / 0.12),
+    0 24px 60px -28px var(--accent-glow);
+  transition:
+    border-color 160ms ease-out,
+    box-shadow 160ms ease-out;
+}
+
+/* The box itself shows focus, so the borderless text area inside can drop its outline. */
+.query-box:focus-within {
+  border-color: var(--accent-text);
+  box-shadow:
+    0 0 0 3px oklch(60% 0.22 293 / 0.35),
+    0 28px 64px -28px var(--accent-glow);
 }
 
 .field {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
-.field label,
-.kind-picker legend {
+.field label {
+  padding: 0 0.35rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
   font-weight: 700;
 }
 
 textarea {
   width: 100%;
-  min-height: 12rem;
-  padding: 0.75rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-small);
-  background: var(--surface);
+  min-height: 7.5rem;
+  padding: 0.5rem 0.35rem;
+  border: 0;
+  background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: var(--step-0);
+  line-height: 1.55;
   resize: vertical;
 }
 
+textarea::placeholder {
+  color: var(--ink-soft);
+}
+
+textarea:focus-visible {
+  outline: none;
+}
+
 textarea[aria-invalid="true"] {
-  border-color: var(--critical);
-  border-width: 2px;
+  box-shadow: inset 0 0 0 2px var(--critical);
+  border-radius: var(--radius-small);
 }
 
 .field-hint {
+  padding: 0 0.35rem;
   font-size: var(--step--1);
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+  text-align: end;
 }
 
 .field-error {
+  padding: 0 0.35rem;
   font-weight: 700;
   color: var(--critical);
+}
+
+.query-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
 }
 
 .kind-picker,
@@ -73,15 +105,18 @@ textarea[aria-invalid="true"] {
 
 .kind-picker legend,
 .exposure-picker legend {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
   padding: 0;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 700;
 }
 
 .segments,
 .exposure-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 /* Native radio buttons, drawn as pills. The input stays focusable and clickable. */
@@ -102,19 +137,26 @@ textarea[aria-invalid="true"] {
 .segment span,
 .exposure span {
   display: inline-block;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid var(--line-strong);
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--surface-raised);
+  color: var(--ink);
   font-size: var(--step--1);
   line-height: 1.3;
+  transition: border-color 160ms ease-out;
+}
+
+.segment:hover span,
+.exposure:hover span {
+  border-color: var(--line-strong);
 }
 
 .segment input:checked + span,
 .exposure input:checked + span {
-  background: var(--action-gradient);
-  border-color: transparent;
-  color: var(--accent-ink);
+  background: var(--accent-wash);
+  border-color: var(--accent-text);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -126,18 +168,20 @@ textarea[aria-invalid="true"] {
 
 .samples {
   display: grid;
-  gap: 0.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  gap: 0.6rem;
+  justify-items: center;
 }
 
 .samples h3 {
-  font-size: var(--step-0);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 700;
 }
 
 .samples ul {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
   margin: 0;
   padding: 0;
@@ -146,32 +190,35 @@ textarea[aria-invalid="true"] {
 
 .chip {
   min-height: 2.25rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--line-strong);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--chip);
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-size: var(--step--1);
   cursor: pointer;
-  transition: border-color 160ms ease-out;
+  transition:
+    border-color 160ms ease-out,
+    background-color 160ms ease-out;
 }
 
 .chip:hover {
-  border-color: var(--ink);
+  border-color: var(--accent-text);
+  background: var(--surface-raised);
 }
 
-@media (max-width: 52rem) {
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .check-form {
-    position: static;
+@media (max-width: 40rem) {
+  .query-toolbar .button {
+    width: 100%;
   }
 }
 
 @media (forced-colors: active) {
+  .query-box {
+    border: 1px solid CanvasText;
+  }
+
   .segment input:checked + span,
   .exposure input:checked + span {
     background: Highlight;

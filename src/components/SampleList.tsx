@@ -10,7 +10,7 @@ export interface SampleListProps {
 export function SampleList({ onPick }: Readonly<SampleListProps>) {
   return (
     <div className="samples">
-      <h3 id="samples-heading">Or check an example</h3>
+      <h3 id="samples-heading">Or try an example</h3>
       <ul aria-labelledby="samples-heading">
         {SAMPLES.map((sample) => (
           <li key={sample.id}>

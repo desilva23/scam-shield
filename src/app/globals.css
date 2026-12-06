@@ -1,6 +1,5 @@
-/* Scam Shield's visual system. The world is "security print": cheque-paper
-   ground, intaglio ink, a microprint line and a fine hatch behind the
-   specimen. See DESIGN.md for the reasoning. */
+/* Scam Shield's visual system: one dark design, a charcoal ground with a soft
+   violet glow, and a single centered checker. See DESIGN.md for the reasoning. */
 
 @import "./styles/tokens.css";
 @import "./styles/base.css";

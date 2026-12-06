@@ -1,22 +1,24 @@
 import { HELPLINE, REPORTING_SITE } from "@/lib/domain/recovery.data";
 import { Icon } from "./Icon";
 
-/** Repeated tiny text, like the microprinting on a cheque: decoration, so hidden from assistive tech. */
-const MICROPRINT = "SCAM SHIELD · CHECK BEFORE YOU CLICK · ".repeat(12);
-
+/** The top bar and the centered headline above the checker. */
 export function SiteHeader() {
   return (
     <header className="site-header">
-      <div className="site-header-inner">
+      <div className="top-bar">
         <p className="wordmark">
           <Icon name="shield" />
           Scam Shield
         </p>
-        <h1>Is this a scam? Paste it and see why, and what to do.</h1>
+        <p className="powered-by">Explained by Google Gemini</p>
       </div>
-      <p className="microprint" aria-hidden="true">
-        {MICROPRINT}
-      </p>
+      <div className="hero">
+        <h1>Is this message a scam?</h1>
+        <p>
+          Paste any SMS, WhatsApp, email, link or chat. See how risky it is, the exact words that
+          gave it away, and what to do next.
+        </p>
+      </div>
     </header>
   );
 }

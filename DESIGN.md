@@ -1,26 +1,37 @@
 # Design
 
-**Mode:** Operate. The reader came to get a job done, so the page is a working tool first. Layout and controls are standard; the visual world adds only type, palette, density and one signature move.
+**Mode:** Operate. The reader came to get a job done, so the page is a working tool first. Controls are standard; the visual direction adds type, palette, density and one signature move.
 
-## World: security print
+## Direction: dark premium, chosen by the product owner
 
-Indians learn to spot a fake banknote from RBI's "know your banknote" diagrams, where numbered callouts point at each security feature. Scam Shield borrows that: checking a message is reading a specimen for the marks of a forgery.
-
-- **Signature move: the specimen.** The checked text is shown as a specimen, with each flagged phrase highlighted and tagged with a numbered marker. The numbers match the red-flag list, so every reason points at its evidence.
-- **Palette:** pastel mint and ice blue, chosen by the product owner, laid down as gradients the way a cheque leaf's security tint fades from one colour to the next.
-  - **Ground:** soft mint and ice-blue glows on a pale ice ground.
-  - **Header band:** a mint-to-ice gradient read in dark intaglio ink.
-  - **Actions and number markers:** a deep teal-to-blue gradient read in white.
-  - **Level colours:** four (green, amber, orange, red), used only where they carry the verdict. Each always sits beside the level's name and its own icon shape, and the verdict fades from its level colour into the surface.
-  - **Contrast:** every text pair is checked by axe over the gradients, in light and dark.
-- **Material:** a microprint line under the header, as on a cheque; a fine diagonal security hatch behind the specimen; and soft, layered card shadows. Under `prefers-contrast: more` the glows, gradients and shadows switch off, and under `forced-colors` system colours replace them.
+- **One dark design:**
+  - The ground is charcoal tinted cool (never pure black), with a soft violet glow behind the headline and a faint blue one at the side.
+  - Surfaces step up in lightness: ground, card, raised card. Hairlines in the same cool hue separate sections.
+  - The browser's own controls follow (`color-scheme: dark`).
+- **Accent: violet.**
+  - Deep violet with white text for the main action and the red-flag numbers.
+  - A light violet tint for links, selected options and focus rings.
+  - Glows are soft shadows in the accent's own colour, used only on the search box and the main button.
+- **Level colours:** green, amber, orange and red, tuned light for a dark ground. They're used only where they carry the verdict:
+  - The verdict card glows faintly in its level's colour.
+  - The level is always named, with its own icon shape (circle, diamond, triangle, octagon), so colour is never the only signal.
+- **Signature move: the specimen.** The checked text is shown with each flagged phrase highlighted and tagged with a numbered marker. The numbers match the red-flag list, so every reason points at its evidence, like the numbered callouts on RBI's "know your banknote" posters.
 - **Type:** Atkinson Hyperlegible Next for everything, and Atkinson Hyperlegible Mono for web addresses. The face was designed so that confusable characters (l, I and 1; O and 0) look different, which is the point when the reader has to see `amaz0n`. It also helps older readers.
-- **Scale:** fixed rem steps at a 1.2 ratio. Body text is 1.0625rem, because many readers are checking on a phone.
+- **Scale:** fixed rem steps at a 1.2 ratio, plus one display size for the headline. Body text is 1.0625rem, because many readers are checking on a phone.
 - **Motion:** one moment. The marker on the risk scale slides to its score when a verdict appears. It is off under `prefers-reduced-motion`.
-- **Themes:** light by default, following the reading scene. Dark follows `prefers-color-scheme`. Both support `prefers-contrast: more` and `forced-colors`.
+- **Accessibility modes:**
+  - Every text pair meets WCAG AA on the surface it sits on, checked by axe in the browser.
+  - `prefers-contrast: more` removes the glows and brightens secondary text and borders.
+  - `forced-colors` hands everything to system colours.
 
-## Layout
+## Layout: centered, search-style
 
-- **Desktop:** the checker form sits on the left and stays visible; the result sits on the right.
-- **Phone:** the form comes first and the result follows. Focus moves to the verdict when it arrives.
-- **Before the first check:** the result area teaches what Scam Shield looks for, rather than sitting empty.
+- **Top bar:** the wordmark, and a note that explanations come from Google Gemini.
+- **Headline:** a centered question ("Is this message a scam?") and one line saying what the reader gets.
+- **One search-style box:**
+  - the text area;
+  - then a toolbar with the type pills and the **Check for scams** button;
+  - the box shows focus as a whole.
+- **Examples:** centered chips under the box; one click runs a check.
+- **Result:** the result appears in the same column under the examples. Focus moves to the verdict when it arrives. Before the first check, that space explains what Scam Shield looks for.
+- **Phones:** the same single column, with the button at full width.

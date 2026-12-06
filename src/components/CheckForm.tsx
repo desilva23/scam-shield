@@ -62,12 +62,19 @@ export function CheckForm(props: Readonly<CheckFormProps>) {
 
   return (
     <form className="check-form" onSubmit={submit} noValidate aria-labelledby="check-heading">
-      <h2 id="check-heading">Check something suspicious</h2>
-      <TextField text={text} invalid={triedEmpty && empty} onChange={onTextChange} />
-      <KindPicker value={kind} onChange={onKindChange} />
-      <button type="submit" className="button primary">
-        {busy ? "Checking…" : "Check for scams"}
-      </button>
+      <h2 id="check-heading" className="visually-hidden">
+        Check something suspicious
+      </h2>
+      {/* One search-style box: the text, then a toolbar with the type and the action. */}
+      <div className="query-box">
+        <TextField text={text} invalid={triedEmpty && empty} onChange={onTextChange} />
+        <div className="query-toolbar">
+          <KindPicker value={kind} onChange={onKindChange} />
+          <button type="submit" className="button primary">
+            {busy ? "Checking…" : "Check for scams"}
+          </button>
+        </div>
+      </div>
       <SampleList onPick={onSample} />
     </form>
   );

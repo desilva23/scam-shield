@@ -21,13 +21,13 @@ body {
   font-family: var(--font-body);
   font-size: var(--step-0);
   line-height: 1.55;
-  caret-color: var(--accent);
-  scrollbar-color: var(--line-strong) transparent;
+  caret-color: var(--accent-text);
+  scrollbar-color: var(--line-strong) var(--ground);
 }
 
 ::selection {
-  background: var(--mark);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 h1,
@@ -45,7 +45,7 @@ p {
 }
 
 a {
-  color: inherit;
+  color: var(--accent-text);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.2em;
 }
@@ -74,7 +74,7 @@ a {
   z-index: 10;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-small);
-  background: var(--surface);
+  background: var(--surface-raised);
   color: var(--ink);
   font-weight: 700;
 }
@@ -89,22 +89,19 @@ a {
   flex: none;
 }
 
-/* Header band in the cheque-tint gradient, with a microprint line under it. */
-.site-header {
-  background: var(--header-gradient);
-  color: var(--header-ink);
-}
-
-.site-header-inner {
-  max-width: 76rem;
+/* Top bar and the centered headline. */
+.top-bar {
+  max-width: 72rem;
   margin: 0 auto;
-  padding: 1.25rem 1.25rem 1.5rem;
-  display: grid;
-  gap: 0.5rem;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .wordmark {
-  color: var(--brand);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -112,27 +109,45 @@ a {
   font-size: var(--step-1);
 }
 
-.site-header h1 {
-  font-size: var(--step-3);
-  font-weight: 700;
-  max-width: 30ch;
+.wordmark .icon {
+  color: var(--accent-text);
 }
 
-.microprint {
-  margin: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: 0.5rem;
-  letter-spacing: 0.12em;
-  line-height: 1.6;
+.powered-by {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
   color: var(--ink-soft);
-  border-top: 1px solid var(--header-rule);
+  font-size: var(--step--1);
+}
+
+.hero {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1.75rem;
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  max-width: 46ch;
+  color: var(--ink-soft);
+  font-size: var(--step-1);
 }
 
 main {
-  max-width: 76rem;
+  max-width: var(--column);
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 2.5rem;
+  padding: 0 1.25rem 3rem;
 }
 
 main:focus {
@@ -140,7 +155,7 @@ main:focus {
 }
 
 .site-footer {
-  max-width: 76rem;
+  max-width: var(--column);
   margin: 0 auto;
   padding: 1.5rem 1.25rem 2.5rem;
   border-top: 1px solid var(--line);
@@ -148,6 +163,7 @@ main:focus {
   font-size: var(--step--1);
   display: grid;
   gap: 0.5rem;
+  text-align: center;
 }
 
 .button {
@@ -156,10 +172,10 @@ main:focus {
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.65rem 1.3rem;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-small);
-  background: var(--surface);
+  border-radius: 12px;
+  background: var(--surface-raised);
   color: var(--ink);
   font: inherit;
   font-weight: 700;
@@ -171,30 +187,41 @@ main:focus {
 }
 
 .button:hover {
-  border-color: var(--ink);
+  border-color: var(--accent-text);
 }
 
 .button.primary {
-  background: var(--action-gradient);
-  border-color: transparent;
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 6px 18px -8px oklch(43% 0.11 220 / 0.6);
+  box-shadow: 0 10px 28px -10px var(--accent-glow);
 }
 
 .button.primary:hover {
-  background: var(--action-gradient-hover);
-  box-shadow: 0 8px 22px -8px oklch(43% 0.11 220 / 0.7);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 12px 32px -10px var(--accent-glow);
 }
 
 .error-screen {
   display: grid;
   gap: 1rem;
-  justify-items: start;
+  justify-items: center;
+  padding-top: 3rem;
+  text-align: center;
 }
 
-@media (max-width: 52rem) {
-  .site-header h1 {
-    font-size: var(--step-2);
+@media (max-width: 40rem) {
+  .hero {
+    padding-top: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: var(--step-3);
+  }
+
+  .hero p {
+    font-size: var(--step-0);
   }
 }
 
@@ -210,14 +237,8 @@ main:focus {
 @media (forced-colors: active) {
   .button,
   .chip,
-  .segment span {
+  .segment span,
+  .powered-by {
     border: 1px solid ButtonText;
-  }
-
-  /* Gradients carry no meaning, so system colours replace them. */
-  .site-header,
-  .button.primary {
-    background: ButtonFace;
-    color: ButtonText;
   }
 }

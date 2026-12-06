@@ -19,7 +19,7 @@ Paste a suspicious message, email, link or chat. Scam Shield tells you how risky
 
 | 24 red flags | 1 Gemini call per check | 0 axe violations | 100% coverage | Lighthouse 100 |
 | --- | --- | --- | --- | --- |
-| tactics, links, headers, disguised text | explains and adds quoted evidence; never sets the score | light and dark | enforced in CI | desktop; mobile 99–100 |
+| tactics, links, headers, disguised text | explains and adds quoted evidence; never sets the score | dark design, checked in the browser | enforced in CI | desktop; mobile 99–100 |
 
 ## Chosen vertical
 
@@ -111,7 +111,7 @@ npm ci
 cp .env.example .env.local   # add GEMINI_API_KEY to turn on Gemini; everything works without it
 npm run dev                  # http://localhost:3000
 npm run check                # format, lint, unused code, typecheck, unit tests with 100% coverage
-npm run test:e2e             # production build + Playwright, with axe in both themes
+npm run test:e2e             # production build + Playwright, with axe
 ```
 
 ### Deploying to Vercel
@@ -142,7 +142,7 @@ One Gemini call per check, only on an explicit action, with a 15-second deadline
 
 ### Accessibility
 
-WCAG 2.2 AA with 0 axe violations in light and dark; the verdict never relies on colour; focus moves to each new verdict; native controls; forced colours, high contrast and reduced motion supported. See [ACCESSIBILITY.md](ACCESSIBILITY.md).
+WCAG 2.2 AA with 0 axe violations on the dark design, with the browser set to light and to dark; the verdict never relies on colour; focus moves to each new verdict; native controls; forced colours, high contrast and reduced motion supported. See [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## Evaluation criteria
 
@@ -152,7 +152,7 @@ WCAG 2.2 AA with 0 axe violations in light and dark; the verdict never relies on
 | Security | Server-only keys, never-fetched links, prompt fencing, score immune to the model, masking, CSP nonce, rate limits, headers, CodeQL | [SECURITY.md](SECURITY.md), `src/proxy.ts`, `src/lib/server/`, `src/lib/domain/redact.ts` |
 | Efficiency | One Gemini call per explicit check, 15 s deadline, quota fallback model, shared one-hour cache, lazy panels, Zod Mini | [EFFICIENCY.md](EFFICIENCY.md), `src/lib/server/stores.ts`, `src/lib/ai/assess.ts` |
 | Testing | 190 unit + 14 e2e tests, 100% coverage gate, axe, hygiene suite | [docs/TESTING.md](docs/TESTING.md), `tests/`, `e2e/` |
-| Accessibility | WCAG 2.2 AA, 0 axe violations in both themes, keyboard and screen-reader flows tested | [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md), `e2e/quality.spec.ts` |
+| Accessibility | WCAG 2.2 AA, 0 axe violations, keyboard and screen-reader flows tested | [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md), `e2e/quality.spec.ts` |
 | Problem statement alignment | Every requirement delivered and tested; see [What it does](#what-it-does) | [PROBLEM_ALIGNMENT.md](PROBLEM_ALIGNMENT.md) |
 
 ## Docs
