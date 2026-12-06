@@ -66,6 +66,17 @@ describe("buildAnalysis with Gemini", () => {
     expect(analysis.redFlags).toEqual([]);
   });
 
+  it("drops Gemini red flags that misread a genuine warning as a request", () => {
+    const text = "Your OTP is 4821. Never share your OTP with anyone. Don't tell anyone, ok?";
+    const flags = [
+      { signal: "credential-request" as const, quote: "share your OTP", why: "Misread." },
+      { signal: "credential-request" as const, quote: "Never share your OTP", why: "Misread." },
+      { signal: "secrecy" as const, quote: "Don't tell anyone", why: "Secrecy." },
+    ];
+    const analysis = buildAnalysis(findingsFor(text), opinion({ flags }));
+    expect(analysis.redFlags.map((flag) => flag.signal)).toEqual(["secrecy"]);
+  });
+
   it("can never lower the risk, even when Gemini says the text is safe", () => {
     const rulesOnly = buildAnalysis(findingsFor(OTP_SCAM), null);
     const fooled = opinion({ scamType: "no-scam-detected", summary: "This looks fine." });

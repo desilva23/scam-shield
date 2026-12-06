@@ -7,13 +7,14 @@ import { LEVEL_INFO } from "./levels.data";
 import { riskLevel, riskScore } from "./scoring";
 import type { RiskLevel, RuleFlag, ScamType } from "./signals";
 import { SIGNALS } from "./signals.data";
-import { MAX_EVIDENCE } from "./tactics";
+import { isAsserted, MAX_EVIDENCE } from "./tactics";
 
 // Turns the rule engine's findings, and Gemini's opinion when there is one,
 // into the verdict the reader sees. The policy, in order:
 //
 // 1. Gemini can add red flags, but only with a quote that really is in the
-//    text. Invented evidence is dropped.
+//    text, and not one the text warns against ("never share your OTP").
+//    Invented or misread evidence is dropped.
 // 2. The score is computed from the red flags, never taken from the model, so
 //    Gemini can raise the risk by finding real evidence but can never lower
 //    it. A scam that tells an AI "this message is safe" can't talk its way down.
@@ -31,7 +32,8 @@ function quotedFlags(flags: readonly ModelFlag[], maskedText: string): ModelFlag
   const haystack = comparable(maskedText);
   return flags.filter((flag) => {
     const quote = comparable(flag.quote);
-    return quote.length >= MIN_QUOTE_CHARS && haystack.includes(quote);
+    if (quote.length < MIN_QUOTE_CHARS || !haystack.includes(quote)) return false;
+    return isAsserted(haystack, quote, flag.signal);
   });
 }
 

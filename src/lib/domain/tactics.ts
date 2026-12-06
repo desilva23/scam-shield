@@ -28,6 +28,25 @@ function phrasesFor(signal: TextSignal): readonly string[] {
   return [...PHRASES.impersonation, ...BRANDS.map((brand) => brand.name.toLowerCase())];
 }
 
+/**
+ * Whether a quote really says what a tactic claims: true unless the quote is
+ * itself a warning ("never share your OTP") or every place it appears is
+ * warned against. Used to check red flags reported by Gemini, which can
+ * mistake a genuine bank's warning for a request.
+ */
+export function isAsserted(text: string, quote: string, signal: TextSignal): boolean {
+  if (ALWAYS_COUNTED.has(signal)) return true;
+  if (NEGATION_BEFORE.test(quote)) return false;
+  const lowerText = text.toLowerCase();
+  const lowerQuote = quote.toLowerCase();
+  let start = lowerText.indexOf(lowerQuote);
+  while (start !== -1) {
+    if (!isNegated(text, start, start + quote.length)) return true;
+    start = lowerText.indexOf(lowerQuote, start + 1);
+  }
+  return false;
+}
+
 /** One pattern matching any of the phrases as whole words, ignoring case. */
 export function phrasePattern(phrases: readonly string[]): RegExp {
   return new RegExp(`\\b(?:${phrases.map(escapeRegExp).join("|")})\\b`, "gi");
