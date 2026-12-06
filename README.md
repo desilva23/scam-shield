@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/desilva23/scam-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/desilva23/scam-shield/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/desilva23/scam-shield/actions/workflows/codeql.yml/badge.svg)](https://github.com/desilva23/scam-shield/actions/workflows/codeql.yml)
-![Tests](https://img.shields.io/badge/tests-185%20unit%20%2B%2015%20e2e-2f6b45)
+![Tests](https://img.shields.io/badge/tests-186%20unit%20%2B%2015%20e2e-2f6b45)
 ![Coverage](https://img.shields.io/badge/coverage-100%25-2f6b45)
 ![a11y](https://img.shields.io/badge/axe-0%20violations-2f6b45)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
@@ -138,7 +138,7 @@ One Gemini call per check, only on an explicit action, with a 12-second timeout 
 
 ### Testing
 
-185 unit tests and 15 Playwright tests, 100% coverage enforced, axe in component and browser tests, a hygiene suite that enforces the project's rules, and dedicated tests for each edge case. See [TESTING.md](TESTING.md) and [docs/TESTING.md](docs/TESTING.md).
+186 unit tests and 15 Playwright tests, 100% coverage enforced, axe in component and browser tests, a hygiene suite that enforces the project's rules, and dedicated tests for each edge case. See [TESTING.md](TESTING.md) and [docs/TESTING.md](docs/TESTING.md).
 
 ### Accessibility
 
@@ -151,7 +151,7 @@ WCAG 2.2 AA with 0 axe violations in light and dark; the verdict never relies on
 | Code quality | strictTypeChecked + stylisticTypeChecked + SonarJS at 0 findings; 0 casts; files ≤ 200 lines, functions ≤ 40; pure domain layer; shared Zod contracts; typed errors | `src/lib/domain/verdict.ts`, `src/lib/client/api.ts`, `eslint.config.mjs`, `tests/quality/hygiene.test.ts`, [CODE_QUALITY.md](CODE_QUALITY.md) |
 | Security | Server-only keys, never-fetched links, prompt fencing, score immune to the model, masking, CSP nonce, rate limits, headers, CodeQL | [SECURITY.md](SECURITY.md), `src/proxy.ts`, `src/lib/server/`, `src/lib/domain/redact.ts` |
 | Efficiency | One Gemini call per explicit check, 12 s timeout, shared cache, lazy panels, Zod Mini | [EFFICIENCY.md](EFFICIENCY.md), `src/lib/server/stores.ts`, `src/lib/ai/assess.ts` |
-| Testing | 185 unit + 15 e2e tests, 100% coverage gate, axe, hygiene suite | [docs/TESTING.md](docs/TESTING.md), `tests/`, `e2e/` |
+| Testing | 186 unit + 15 e2e tests, 100% coverage gate, axe, hygiene suite | [docs/TESTING.md](docs/TESTING.md), `tests/`, `e2e/` |
 | Accessibility | WCAG 2.2 AA, 0 axe violations in both themes, keyboard and screen-reader flows tested | [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md), `e2e/quality.spec.ts` |
 | Problem statement alignment | Every requirement delivered and tested; see [What it does](#what-it-does) | [PROBLEM_ALIGNMENT.md](PROBLEM_ALIGNMENT.md) |
 

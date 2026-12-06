@@ -1,5 +1,8 @@
 import type { ScamType } from "./signals";
 
+// The name of each kind of scam, and the topic words that identify it when
+// Gemini isn't there to name it. Advice for each kind is in guidance.data.ts.
+
 export interface ScamTypeInfo {
   /** The name shown on the verdict. */
   label: string;

@@ -56,6 +56,14 @@ describe("guidance", () => {
     }
   });
 
+  it("fits every built-in sentence within the reply's limits", () => {
+    for (const type of SCAM_TYPES) {
+      const lines = Object.values(GUIDANCE[type]).flat();
+      for (const line of lines) expect(line.length, line).toBeLessThanOrEqual(240);
+    }
+    for (const level of RISK_LEVELS) expect(LEVEL_INFO[level].sentence.length).toBeLessThan(600);
+  });
+
   it("never calls a level 'safe'", () => {
     for (const level of RISK_LEVELS) expect(LEVEL_INFO[level].label).not.toMatch(/safe/i);
   });
