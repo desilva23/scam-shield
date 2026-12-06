@@ -8,7 +8,7 @@ import {
 } from "@/lib/server/request";
 
 const request = (headers: Record<string, string>, body?: BodyInit) =>
-  new Request("http://localhost/api/plan", { method: "POST", headers, body });
+  new Request("http://localhost/api/analyze", { method: "POST", headers, body });
 
 describe("client address", () => {
   it("counts proxy hops from the right, ignoring what the client wrote", () => {

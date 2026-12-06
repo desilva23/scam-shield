@@ -78,7 +78,7 @@ describe("createStores with Upstash Redis", () => {
     expect(url).toBe("https://redis.example/pipeline");
     expect(init?.headers).toEqual({ Authorization: "Bearer token" });
     const commands = bodyOf(init) as string[][];
-    expect(commands[0]?.[1]).toMatch(/^aqa:test:rate:[0-9a-f]{32}:1$/);
+    expect(commands[0]?.[1]).toMatch(/^scam-shield:test:rate:[0-9a-f]{32}:1$/);
     expect(JSON.stringify(commands)).not.toContain("203.0.113.4");
   });
 
@@ -95,7 +95,7 @@ describe("createStores with Upstash Redis", () => {
     const { cache } = createStores(options, { url: "https://r.example", token: "t" });
     await cache.set("k", { n: 7 });
     expect(bodyOf(fetch.mock.calls[0]?.[1])).toEqual([
-      ["SET", "aqa:test:cache:k", '{"n":7}', "PX", 1000],
+      ["SET", "scam-shield:test:cache:k", '{"n":7}', "PX", 1000],
     ]);
     expect(await cache.get("k")).toEqual({ n: 7 });
   });

@@ -41,6 +41,8 @@ type Command = (string | number)[];
 type RunCommands = (commands: Command[]) => Promise<unknown[]>;
 
 const REDIS_TIMEOUT_MS = 1500;
+/** Keeps this app's keys apart if the Redis database is shared. */
+const KEY_PREFIX = "scam-shield";
 
 const PipelineReplySchema = z.array(
   z.object({ result: z.optional(z.unknown()), error: z.optional(z.string()) }),
@@ -77,7 +79,7 @@ function redisRateLimiter<V>(run: RunCommands, options: StoreOptions<V>, now: ()
       const time = now();
       const window = Math.floor(time / windowMs);
       const client = createHash("sha256").update(key).digest("hex").slice(0, 32);
-      const redisKey = `aqa:${name}:rate:${client}:${String(window)}`;
+      const redisKey = `${KEY_PREFIX}:${name}:rate:${client}:${String(window)}`;
       try {
         const [count] = await run([
           ["INCR", redisKey],
@@ -94,7 +96,7 @@ function redisRateLimiter<V>(run: RunCommands, options: StoreOptions<V>, now: ()
 }
 
 function redisCache<V>(run: RunCommands, { name, ttlMs, schema }: StoreOptions<V>) {
-  const keyFor = (key: string): string => `aqa:${name}:cache:${key}`;
+  const keyFor = (key: string): string => `${KEY_PREFIX}:${name}:cache:${key}`;
   return {
     async get(key: string): Promise<V | undefined> {
       try {
