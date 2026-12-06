@@ -85,8 +85,6 @@ describe("useApiCall", () => {
     });
     await act(() => result.current.run("c"));
     expect(result.current.error).toBe("INTERNAL");
-    act(() => result.current.reset());
-    expect(result.current.status).toBe("idle");
   });
 
   it("cancels the call in flight when a new one starts, and ignores the cancellation", async () => {

@@ -122,10 +122,5 @@ export function useApiCall<I, O>(call: (input: I, options: RequestOptions) => Pr
     [call],
   );
 
-  const reset = useCallback(() => {
-    inFlight.current?.abort();
-    setState({ status: "idle" });
-  }, []);
-
-  return { ...state, loading: state.status === "loading", run, reset };
+  return { ...state, loading: state.status === "loading", run };
 }
