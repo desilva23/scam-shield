@@ -10,3 +10,5 @@
 | Deliberate rendering | Derived values are memoised (`useMemo`), list rows are `memo`, handlers are `useCallback`; a newer check cancels the one in flight | `src/components/`, `src/lib/client/api.ts` |
 | No wasted work | No server-side fetching of pasted links; no polling; no client-side analytics | `docs/DECISIONS.md` |
 | Close to users | Functions run in Mumbai (`bom1`); standalone output | `vercel.json`, `next.config.ts` |
+
+**Lighthouse on the live site (6 December 2026):** desktop 100 for performance, accessibility, best practices and SEO. Mobile: performance 99–100 on repeat runs (Total Blocking Time 80–100 ms, LCP about 1 s, CLS 0), and 100 for the other three.

@@ -8,9 +8,9 @@
 | Browser client | Vitest (jsdom) | 1 file | The typed API function, error codes, timeouts, cancellation, `useApiCall` |
 | UI | Vitest (jsdom) + axe | 3 files | The checker, every result component, the app shell; axe on the empty and the result state |
 | Hygiene | Vitest (node) | 1 file | The project's rules as tests (see below) |
-| Browser | Playwright (Chromium) | 15 tests | Journeys, keyboard use, axe in light and dark, 320 px reflow, CSP nonces, headers, injected markup, pasted HTML, API refusals |
+| Browser | Playwright (Chromium) | 14 tests | Journeys, keyboard use, axe in light and dark, 320 px reflow, CSP nonces, headers, injected markup, pasted HTML, API refusals |
 
-**189 unit tests and 15 browser tests.** Coverage is **100%** of statements, branches, functions and lines in `src/`, and CI fails below that (`vitest.config.mts`).
+**189 unit tests and 14 browser tests.** Coverage is **100%** of statements, branches, functions and lines in `src/`, and CI fails below that (`vitest.config.mts`).
 
 ## Edge cases with their own tests
 
@@ -46,5 +46,5 @@ It fails the build if any of these stops being true:
 npm run test           # unit tests
 npm run test:coverage  # with the 100% gate
 npm run test:e2e       # builds, then Playwright against the production server, AI off
-npx playwright test screenshots   # regenerates docs/screenshots
+SCREENSHOTS=1 npx playwright test screenshots   # regenerates docs/screenshots (AI off)
 ```

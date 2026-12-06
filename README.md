@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/desilva23/scam-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/desilva23/scam-shield/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/desilva23/scam-shield/actions/workflows/codeql.yml/badge.svg)](https://github.com/desilva23/scam-shield/actions/workflows/codeql.yml)
-![Tests](https://img.shields.io/badge/tests-189%20unit%20%2B%2015%20e2e-2f6b45)
+![Tests](https://img.shields.io/badge/tests-189%20unit%20%2B%2014%20e2e-2f6b45)
 ![Coverage](https://img.shields.io/badge/coverage-100%25-2f6b45)
 ![a11y](https://img.shields.io/badge/axe-0%20violations-2f6b45)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-3.5%20Flash-4285f4)
 
-**Live:** LIVE_URL
+**Live:** https://scam-shield-one-topaz.vercel.app
 
 Paste a suspicious message, email, link or chat. Scam Shield tells you how risky it is, shows exactly which words gave it away, and says what to do next, including what to do if you already clicked, paid or shared a code.
 
@@ -17,9 +17,9 @@ Paste a suspicious message, email, link or chat. Scam Shield tells you how risky
   <img src="docs/screenshots/mobile.jpg" alt="On a phone: a fake prize message that tells AI checkers it is safe, still judged Dangerous" width="30%" />
 </p>
 
-| 24 red flags | 1 Gemini call per check | 0 axe violations | 100% coverage |
-| --- | --- | --- | --- |
-| tactics, links, headers, disguised text | explains and adds quoted evidence; never sets the score | light and dark | enforced in CI |
+| 24 red flags | 1 Gemini call per check | 0 axe violations | 100% coverage | Lighthouse 100 |
+| --- | --- | --- | --- | --- |
+| tactics, links, headers, disguised text | explains and adds quoted evidence; never sets the score | light and dark | enforced in CI | desktop; mobile 99–100 |
 
 ## Chosen vertical
 
@@ -134,11 +134,11 @@ API keys only on the server; pasted links never fetched; prompt fencing and an `
 
 ### Efficiency
 
-One Gemini call per check, only on an explicit action, with a 15-second deadline, a low thinking level and a fallback to Flash-Lite when Flash is out of quota; identical checks served from a shared one-hour cache; Zod Mini and lazy-loaded result panels keep the bundle small; functions in Mumbai. See [EFFICIENCY.md](EFFICIENCY.md).
+One Gemini call per check, only on an explicit action, with a 15-second deadline, a low thinking level and a fallback to Flash-Lite when Flash is out of quota; identical checks served from a shared one-hour cache; Zod Mini and lazy-loaded result panels keep the bundle small; functions in Mumbai. Lighthouse on the live site (6 December 2026): desktop 100 in every category; mobile performance 99–100 (TBT 80–100 ms, LCP about 1 s) and 100 for accessibility, best practices and SEO. See [EFFICIENCY.md](EFFICIENCY.md).
 
 ### Testing
 
-189 unit tests and 15 Playwright tests, 100% coverage enforced, axe in component and browser tests, a hygiene suite that enforces the project's rules, and dedicated tests for each edge case. See [TESTING.md](TESTING.md) and [docs/TESTING.md](docs/TESTING.md).
+189 unit tests and 14 Playwright tests, 100% coverage enforced, axe in component and browser tests, a hygiene suite that enforces the project's rules, and dedicated tests for each edge case. See [TESTING.md](TESTING.md) and [docs/TESTING.md](docs/TESTING.md).
 
 ### Accessibility
 
@@ -151,7 +151,7 @@ WCAG 2.2 AA with 0 axe violations in light and dark; the verdict never relies on
 | Code quality | strictTypeChecked + stylisticTypeChecked + SonarJS at 0 findings; 0 casts; files ≤ 200 lines, functions ≤ 40; pure domain layer; shared Zod contracts; typed errors | `src/lib/domain/verdict.ts`, `src/lib/client/api.ts`, `eslint.config.mjs`, `tests/quality/hygiene.test.ts`, [CODE_QUALITY.md](CODE_QUALITY.md) |
 | Security | Server-only keys, never-fetched links, prompt fencing, score immune to the model, masking, CSP nonce, rate limits, headers, CodeQL | [SECURITY.md](SECURITY.md), `src/proxy.ts`, `src/lib/server/`, `src/lib/domain/redact.ts` |
 | Efficiency | One Gemini call per explicit check, 15 s deadline, quota fallback model, shared one-hour cache, lazy panels, Zod Mini | [EFFICIENCY.md](EFFICIENCY.md), `src/lib/server/stores.ts`, `src/lib/ai/assess.ts` |
-| Testing | 189 unit + 15 e2e tests, 100% coverage gate, axe, hygiene suite | [docs/TESTING.md](docs/TESTING.md), `tests/`, `e2e/` |
+| Testing | 189 unit + 14 e2e tests, 100% coverage gate, axe, hygiene suite | [docs/TESTING.md](docs/TESTING.md), `tests/`, `e2e/` |
 | Accessibility | WCAG 2.2 AA, 0 axe violations in both themes, keyboard and screen-reader flows tested | [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md), `e2e/quality.spec.ts` |
 | Problem statement alignment | Every requirement delivered and tested; see [What it does](#what-it-does) | [PROBLEM_ALIGNMENT.md](PROBLEM_ALIGNMENT.md) |
 
