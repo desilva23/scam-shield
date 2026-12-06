@@ -1,0 +1,102 @@
+/* Colours, type and spacing for both themes. Every text pair meets WCAG AA;
+   level colours always sit beside the level's name and its own icon shape. */
+
+:root {
+  color-scheme: light dark;
+  --font-body: var(--font-text), system-ui, sans-serif;
+  --font-code: var(--font-mono), ui-monospace, monospace;
+
+  /* Type scale: fixed rem steps at a ratio of 1.2. */
+  --step--1: 0.885rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.275rem;
+  --step-2: 1.53rem;
+  --step-3: 1.836rem;
+
+  --radius: 12px;
+  --radius-small: 8px;
+  --gap: 1.25rem;
+
+  --ground: oklch(96.8% 0.012 185);
+  --surface: oklch(99.3% 0.004 185);
+  --surface-sunk: oklch(94.6% 0.014 185);
+  --ink: oklch(24% 0.035 220);
+  --ink-soft: oklch(40% 0.03 220);
+  --line: oklch(86% 0.02 200);
+  --line-strong: oklch(58% 0.03 210);
+  --intaglio: oklch(31% 0.055 215);
+  --intaglio-ink: oklch(96.5% 0.015 185);
+  --selected: var(--intaglio);
+  --selected-ink: var(--intaglio-ink);
+  --accent: oklch(42% 0.095 215);
+  --accent-hover: oklch(36% 0.09 215);
+  --accent-ink: oklch(99% 0.005 185);
+  --focus: oklch(50% 0.2 265);
+  --mark: oklch(89% 0.11 95);
+  --hatch: oklch(31% 0.055 215 / 0.07);
+
+  --low: oklch(44% 0.1 160);
+  --low-soft: oklch(94% 0.035 160);
+  --medium: oklch(46% 0.1 75);
+  --medium-soft: oklch(94.5% 0.05 90);
+  --high: oklch(47% 0.14 45);
+  --high-soft: oklch(94% 0.035 50);
+  --critical: oklch(45% 0.17 25);
+  --critical-soft: oklch(93.5% 0.035 25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: oklch(19% 0.02 215);
+    --surface: oklch(23% 0.024 215);
+    --surface-sunk: oklch(17.5% 0.02 215);
+    --ink: oklch(94% 0.012 185);
+    --ink-soft: oklch(80% 0.02 190);
+    --line: oklch(36% 0.025 215);
+    --line-strong: oklch(60% 0.03 210);
+    --intaglio: oklch(27% 0.045 215);
+    --intaglio-ink: oklch(94% 0.015 185);
+    --accent: oklch(79% 0.1 200);
+    --accent-hover: oklch(85% 0.09 200);
+    --accent-ink: oklch(20% 0.03 215);
+    --selected: var(--accent);
+    --selected-ink: var(--accent-ink);
+    --focus: oklch(80% 0.14 265);
+    --mark: oklch(43% 0.09 90);
+    --hatch: oklch(94% 0.012 185 / 0.05);
+
+    --low: oklch(81% 0.12 160);
+    --low-soft: oklch(28% 0.04 160);
+    --medium: oklch(85% 0.12 85);
+    --medium-soft: oklch(29% 0.045 85);
+    --high: oklch(81% 0.12 50);
+    --high-soft: oklch(29% 0.045 45);
+    --critical: oklch(79% 0.13 25);
+    --critical-soft: oklch(29% 0.05 25);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-soft: var(--ink);
+    --line: var(--line-strong);
+    --hatch: transparent;
+  }
+}
+
+.level-low {
+  --level: var(--low);
+  --level-soft: var(--low-soft);
+}
+.level-medium {
+  --level: var(--medium);
+  --level-soft: var(--medium-soft);
+}
+.level-high {
+  --level: var(--high);
+  --level-soft: var(--high-soft);
+}
+.level-critical {
+  --level: var(--critical);
+  --level-soft: var(--critical-soft);
+}
