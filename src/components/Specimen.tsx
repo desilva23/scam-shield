@@ -17,18 +17,17 @@ interface MarkedRunProps {
 
 const MarkedRun = memo(function MarkedRun({ text, numbers }: Readonly<MarkedRunProps>) {
   const label = numbers.join(", ");
+  // The spoken label sits just after the highlight, so it can never wrap inside it.
   return (
-    <mark>
-      {text}
-      {numbers.length > 0 && (
-        <>
-          <sup className="marker" aria-hidden="true">
-            {label}
-          </sup>
-          <span className="visually-hidden"> (red flag {label})</span>
-        </>
-      )}
-    </mark>
+    <>
+      <mark>
+        {text}
+        <sup className="marker" aria-hidden="true">
+          {label}
+        </sup>
+      </mark>
+      <span className="visually-hidden"> (red flag {label})</span>
+    </>
   );
 });
 

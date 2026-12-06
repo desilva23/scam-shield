@@ -247,7 +247,9 @@ mark {
   font-variant-numeric: tabular-nums;
 }
 
+/* Inline, not inline-grid: an atomic box would let the line break between a word and its number. */
 .marker {
+  display: inline;
   min-width: 1.35em;
   margin-inline-start: 0.2em;
   padding: 0 0.3em;
