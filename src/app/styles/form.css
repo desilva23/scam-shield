@@ -16,6 +16,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .check-form h2 {
@@ -111,9 +112,9 @@ textarea[aria-invalid="true"] {
 
 .segment input:checked + span,
 .exposure input:checked + span {
-  background: var(--selected);
-  border-color: var(--selected);
-  color: var(--selected-ink);
+  background: var(--action-gradient);
+  border-color: transparent;
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
@@ -148,7 +149,7 @@ textarea[aria-invalid="true"] {
   padding: 0.35rem 0.8rem;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--surface-sunk);
+  background: var(--chip);
   color: var(--ink);
   font: inherit;
   font-size: var(--step--1);

@@ -1,5 +1,8 @@
-/* Colours, type and spacing for both themes. Every text pair meets WCAG AA;
-   level colours always sit beside the level's name and its own icon shape. */
+/* Colours, type and spacing for both themes. The palette is pastel mint and
+   ice blue, laid down as gradients the way a cheque leaf's security tint fades
+   from one colour to the next. Every text pair meets WCAG AA over the lightest
+   and darkest point of the gradient it sits on; level colours always sit
+   beside the level's name and its own icon shape. */
 
 :root {
   color-scheme: light dark;
@@ -13,54 +16,96 @@
   --step-2: 1.53rem;
   --step-3: 1.836rem;
 
-  --radius: 12px;
-  --radius-small: 8px;
+  --radius: 14px;
+  --radius-small: 9px;
   --gap: 1.25rem;
 
-  --ground: oklch(96.8% 0.012 185);
-  --surface: oklch(99.3% 0.004 185);
-  --surface-sunk: oklch(94.6% 0.014 185);
+  /* Pastel ground: ice blue with mint and blue glows. */
+  --ground: oklch(97% 0.014 205);
+  --mint-glow: oklch(92% 0.07 165 / 0.75);
+  --ice-glow: oklch(92% 0.055 235 / 0.7);
+  --page-glow:
+    radial-gradient(60rem 40rem at 0% 0%, var(--mint-glow), transparent 70%),
+    radial-gradient(55rem 45rem at 100% 15%, var(--ice-glow), transparent 70%),
+    radial-gradient(50rem 40rem at 40% 100%, oklch(94% 0.05 185 / 0.6), transparent 70%);
+
+  --surface: oklch(99.4% 0.006 190);
+  --surface-sunk: oklch(95.5% 0.022 180);
+  --chip: linear-gradient(135deg, oklch(95.5% 0.035 165), oklch(95.5% 0.03 225));
   --ink: oklch(24% 0.035 220);
   --ink-soft: oklch(40% 0.03 220);
-  --line: oklch(86% 0.02 200);
-  --line-strong: oklch(58% 0.03 210);
-  --intaglio: oklch(31% 0.055 215);
-  --intaglio-ink: oklch(96.5% 0.015 185);
-  --selected: var(--intaglio);
-  --selected-ink: var(--intaglio-ink);
-  --accent: oklch(42% 0.095 215);
-  --accent-hover: oklch(36% 0.09 215);
+  --line: oklch(88% 0.025 195);
+  --line-strong: oklch(58% 0.035 205);
+  --brand: oklch(38% 0.08 190);
+
+  /* The header band: mint into ice blue, read with dark ink. */
+  --header-gradient: linear-gradient(
+    115deg,
+    oklch(91% 0.07 168),
+    oklch(92% 0.05 205) 55%,
+    oklch(90% 0.06 240)
+  );
+  --header-ink: var(--ink);
+  --header-rule: oklch(40% 0.05 205 / 0.25);
+
+  /* Actions and markers: deep teal into deep blue, read with white. */
+  --accent: oklch(42% 0.095 205);
   --accent-ink: oklch(99% 0.005 185);
+  --action-gradient: linear-gradient(135deg, oklch(46% 0.1 178), oklch(43% 0.11 238));
+  --action-gradient-hover: linear-gradient(135deg, oklch(40% 0.1 178), oklch(37% 0.11 238));
+  --deep-gradient: linear-gradient(135deg, oklch(33% 0.065 185), oklch(31% 0.075 240));
+  --deep-ink: oklch(97% 0.012 185);
+
+  --shadow-card: 0 1px 2px oklch(30% 0.05 210 / 0.06), 0 10px 30px -8px oklch(40% 0.07 205 / 0.16);
   --focus: oklch(50% 0.2 265);
   --mark: oklch(89% 0.11 95);
   --hatch: oklch(31% 0.055 215 / 0.07);
 
   --low: oklch(44% 0.1 160);
-  --low-soft: oklch(94% 0.035 160);
+  --low-soft: oklch(94% 0.04 160);
   --medium: oklch(46% 0.1 75);
   --medium-soft: oklch(94.5% 0.05 90);
   --high: oklch(47% 0.14 45);
-  --high-soft: oklch(94% 0.035 50);
+  --high-soft: oklch(94% 0.04 50);
   --critical: oklch(45% 0.17 25);
-  --critical-soft: oklch(93.5% 0.035 25);
+  --critical-soft: oklch(93.5% 0.04 25);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: oklch(19% 0.02 215);
-    --surface: oklch(23% 0.024 215);
-    --surface-sunk: oklch(17.5% 0.02 215);
+    --ground: oklch(17% 0.02 220);
+    --mint-glow: oklch(32% 0.06 170 / 0.55);
+    --ice-glow: oklch(32% 0.06 240 / 0.55);
+    --page-glow:
+      radial-gradient(60rem 40rem at 0% 0%, var(--mint-glow), transparent 70%),
+      radial-gradient(55rem 45rem at 100% 15%, var(--ice-glow), transparent 70%);
+
+    --surface: oklch(22% 0.025 215);
+    --surface-sunk: oklch(18% 0.022 210);
+    --chip: linear-gradient(135deg, oklch(27% 0.035 170), oklch(27% 0.035 230));
     --ink: oklch(94% 0.012 185);
     --ink-soft: oklch(80% 0.02 190);
-    --line: oklch(36% 0.025 215);
-    --line-strong: oklch(60% 0.03 210);
-    --intaglio: oklch(27% 0.045 215);
-    --intaglio-ink: oklch(94% 0.015 185);
-    --accent: oklch(79% 0.1 200);
-    --accent-hover: oklch(85% 0.09 200);
+    --line: oklch(34% 0.03 210);
+    --line-strong: oklch(60% 0.035 205);
+    --brand: oklch(86% 0.09 175);
+
+    --header-gradient: linear-gradient(
+      115deg,
+      oklch(29% 0.055 172),
+      oklch(26% 0.045 210) 55%,
+      oklch(28% 0.06 245)
+    );
+    --header-ink: var(--ink);
+    --header-rule: oklch(94% 0.012 185 / 0.2);
+
+    --accent: oklch(82% 0.1 190);
     --accent-ink: oklch(20% 0.03 215);
-    --selected: var(--accent);
-    --selected-ink: var(--accent-ink);
+    --action-gradient: linear-gradient(135deg, oklch(84% 0.1 168), oklch(82% 0.08 225));
+    --action-gradient-hover: linear-gradient(135deg, oklch(89% 0.09 168), oklch(87% 0.07 225));
+    --deep-gradient: linear-gradient(135deg, oklch(30% 0.055 180), oklch(28% 0.065 240));
+    --deep-ink: oklch(95% 0.012 185);
+
+    --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.3), 0 12px 32px -10px oklch(0% 0 0 / 0.5);
     --focus: oklch(80% 0.14 265);
     --mark: oklch(43% 0.09 90);
     --hatch: oklch(94% 0.012 185 / 0.05);
@@ -76,11 +121,16 @@
   }
 }
 
+/* Plainer and sharper when the reader asks for more contrast: no glows, no fades. */
 @media (prefers-contrast: more) {
   :root {
     --ink-soft: var(--ink);
     --line: var(--line-strong);
     --hatch: transparent;
+    --page-glow: none;
+    --header-gradient: var(--surface-sunk);
+    --chip: var(--surface);
+    --shadow-card: none;
   }
 }
 

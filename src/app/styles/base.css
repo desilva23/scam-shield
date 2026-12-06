@@ -13,7 +13,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--ground);
+  min-height: 100vh;
+  background-color: var(--ground);
+  background-image: var(--page-glow);
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--step-0);
@@ -86,10 +89,10 @@ a {
   flex: none;
 }
 
-/* Header band in intaglio ink, with a cheque-style microprint line under it. */
+/* Header band in the cheque-tint gradient, with a microprint line under it. */
 .site-header {
-  background: var(--intaglio);
-  color: var(--intaglio-ink);
+  background: var(--header-gradient);
+  color: var(--header-ink);
 }
 
 .site-header-inner {
@@ -101,6 +104,7 @@ a {
 }
 
 .wordmark {
+  color: var(--brand);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -121,8 +125,8 @@ a {
   font-size: 0.5rem;
   letter-spacing: 0.12em;
   line-height: 1.6;
-  opacity: 0.75;
-  border-top: 1px solid oklch(96.5% 0.015 185 / 0.25);
+  color: var(--ink-soft);
+  border-top: 1px solid var(--header-rule);
 }
 
 main {
@@ -162,7 +166,8 @@ main:focus {
   cursor: pointer;
   transition:
     background-color 160ms ease-out,
-    border-color 160ms ease-out;
+    border-color 160ms ease-out,
+    box-shadow 160ms ease-out;
 }
 
 .button:hover {
@@ -170,14 +175,15 @@ main:focus {
 }
 
 .button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--action-gradient);
+  border-color: transparent;
   color: var(--accent-ink);
+  box-shadow: 0 6px 18px -8px oklch(43% 0.11 220 / 0.6);
 }
 
 .button.primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--action-gradient-hover);
+  box-shadow: 0 8px 22px -8px oklch(43% 0.11 220 / 0.7);
 }
 
 .error-screen {
@@ -206,5 +212,12 @@ main:focus {
   .chip,
   .segment span {
     border: 1px solid ButtonText;
+  }
+
+  /* Gradients carry no meaning, so system colours replace them. */
+  .site-header,
+  .button.primary {
+    background: ButtonFace;
+    color: ButtonText;
   }
 }
