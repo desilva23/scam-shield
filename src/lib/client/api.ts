@@ -10,7 +10,7 @@ import { ApiErrorBodySchema, type ApiErrorCode } from "../api-errors";
 import { AnalysisReplySchema, type Analysis, type AnalyzeRequest, type Reply } from "../contracts";
 
 /** Longer than the server's two Gemini attempts, so the server's own answer arrives first. */
-const CLIENT_TIMEOUT_MS = 30_000;
+const CLIENT_TIMEOUT_MS = 35_000;
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode;

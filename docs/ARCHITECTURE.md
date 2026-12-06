@@ -8,7 +8,7 @@ flowchart LR
   subgraph Server
     G["aiRoute guard: same origin · rate limit · 415 · 32 KB cap · Zod · cache"] --> R
     R["Rule engine (src/lib/domain): normalise · links · headers · tactics · mask"] --> P
-    P["Gemini (src/lib/ai): fenced prompt · JSON schema · 12 s timeout · one retry"] --> V
+    P["Gemini (src/lib/ai): fenced prompt · JSON schema · 15 s deadline · Flash, then Flash-Lite if out of quota"] --> V
     R --> V["verdict.ts: quotes checked · score from rules only · contact guard"]
   end
   V -- "{ source, notice?, data: Analysis }" --> B

@@ -81,11 +81,11 @@ export const AnalysisReplySchema = replySchemaOf(AnalysisSchema);
  */
 export const ModelOpinionSchema = z.object({
   scamType: z.enum(SCAM_TYPES),
-  summary: text(400),
+  summary: text(300),
   flags: z
-    .array(z.object({ signal: z.enum(TEXT_SIGNALS), quote: text(160), why: text(300) }))
-    .check(z.maxLength(8)),
-  actions: z.object({ now: textList(4, 200), avoid: textList(4, 200), verify: textList(4, 200) }),
+    .array(z.object({ signal: z.enum(TEXT_SIGNALS), quote: text(120), why: text(220) }))
+    .check(z.maxLength(6)),
+  actions: z.object({ now: textList(3, 180), avoid: textList(3, 180), verify: textList(3, 180) }),
 });
 
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;

@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_GEMINI_MODEL,
+  FALLBACK_GEMINI_MODEL,
   geminiKey,
-  geminiModel,
+  geminiModels,
   redisCredentials,
   trustedProxyHops,
 } from "@/lib/server/config";
@@ -14,9 +15,13 @@ describe("server settings", () => {
     expect(geminiKey({})).toBeNull();
   });
 
-  it("uses the default Gemini model unless GEMINI_MODEL names another", () => {
-    expect(geminiModel({})).toBe(DEFAULT_GEMINI_MODEL);
-    expect(geminiModel({ GEMINI_MODEL: "gemini-test" })).toBe("gemini-test");
+  it("tries the main model, then the fallback, without asking the same model twice", () => {
+    expect(geminiModels({})).toEqual([DEFAULT_GEMINI_MODEL, FALLBACK_GEMINI_MODEL]);
+    expect(geminiModels({ GEMINI_MODEL: "gemini-test" })).toEqual([
+      "gemini-test",
+      FALLBACK_GEMINI_MODEL,
+    ]);
+    expect(geminiModels({ GEMINI_MODEL: FALLBACK_GEMINI_MODEL })).toEqual([FALLBACK_GEMINI_MODEL]);
   });
 
   it("finds Redis under Upstash's names or the names Vercel's integration sets", () => {

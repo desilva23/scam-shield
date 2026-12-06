@@ -13,7 +13,7 @@ import { fitToSchema, responseSchemas } from "./json-schema";
 import { buildPrompt, SYSTEM_PROMPT } from "./prompt";
 
 /** Long enough for a full explanation; short enough that the reader isn't left waiting. */
-const AI_TIMEOUT_MS = 12_000;
+const AI_TIMEOUT_MS = 15_000;
 /** A malformed reply gets one retry. Provider errors and timeouts don't, so slowness can't stack. */
 const ATTEMPTS = 2;
 

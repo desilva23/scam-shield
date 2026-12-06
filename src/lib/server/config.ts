@@ -16,14 +16,18 @@ function setting(env: Env, name: string): string | null {
 
 /** Google's current fast model; GEMINI_MODEL overrides it without a code change. */
 export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
+/** Asked when the main model is out of quota or unavailable. Each model has its own quota. */
+export const FALLBACK_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 /** The Gemini key, when AI explanations are switched on for this server. */
 export function geminiKey(env: Env = process.env): string | null {
   return setting(env, "GEMINI_API_KEY");
 }
 
-export function geminiModel(env: Env = process.env): string {
-  return setting(env, "GEMINI_MODEL") ?? DEFAULT_GEMINI_MODEL;
+/** The models to try, in order: GEMINI_MODEL (or the default), then the fallback. */
+export function geminiModels(env: Env = process.env): readonly [string, ...string[]] {
+  const primary = setting(env, "GEMINI_MODEL") ?? DEFAULT_GEMINI_MODEL;
+  return primary === FALLBACK_GEMINI_MODEL ? [primary] : [primary, FALLBACK_GEMINI_MODEL];
 }
 
 export interface RedisCredentials {

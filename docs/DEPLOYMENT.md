@@ -7,7 +7,7 @@ Scam Shield deploys to **Vercel** from GitHub: every push to `main` builds and g
 | Variable | Needed? | Effect |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Optional | Turns on Gemini explanations. Without it, every check comes from the rule engine, labelled as such |
-| `GEMINI_MODEL` | Optional | Overrides the default model, `gemini-3.5-flash` |
+| `GEMINI_MODEL` | Optional | Overrides the main model, `gemini-3.5-flash`. `gemini-3.5-flash-lite` is always the fallback when the main model is out of quota |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Recommended | Set by Vercel's Upstash integration; shares the rate limit and cache across instances |
 | `TRUSTED_PROXY_HOPS` | No | Leave unset on Vercel (1 is correct) |
 

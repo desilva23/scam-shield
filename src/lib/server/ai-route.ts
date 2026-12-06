@@ -9,7 +9,8 @@ import { cacheKey, createStores } from "./stores";
 const MAX_BODY_BYTES = 32_000;
 /** Model calls spend quota, so each client gets twenty checks a minute. */
 const AI_REQUESTS_PER_MINUTE = 20;
-const CACHE_MINUTES = 10;
+/** Long enough that repeat checks, such as the examples, cost no model call. */
+const CACHE_MINUTES = 60;
 
 export interface AiRouteOptions<I, O> {
   name: string;

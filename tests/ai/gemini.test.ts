@@ -55,12 +55,30 @@ describe("geminiJson", () => {
     await expect(geminiJson(request)).rejects.toBeInstanceOf(AiResponseError);
   });
 
+  it("hands the request to the fallback model when the main one is out of quota", async () => {
+    generateContent
+      .mockRejectedValueOnce(new ApiError({ message: "quota", status: 429 }))
+      .mockResolvedValueOnce({ text: "{}" });
+    await expect(geminiJson(request)).resolves.toBe("{}");
+    expect(generateContent.mock.calls.map(([call]) => (call as { model: string }).model)).toEqual([
+      "gemini-3.5-flash",
+      "gemini-3.5-flash-lite",
+    ]);
+  });
+
   it("turns API failures into provider errors that are safe to log", async () => {
     generateContent.mockRejectedValue(new ApiError({ message: "x".repeat(500), status: 429 }));
     const error: unknown = await geminiJson(request).catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(AiProviderError);
     expect(error instanceof AiProviderError && error.status).toBe(429);
-    expect(error instanceof Error && error.message.length).toBeLessThan(220);
+    expect(error instanceof Error && error.message.length).toBeLessThanOrEqual(200);
+    expect(generateContent).toHaveBeenCalledTimes(2);
+  });
+
+  it("doesn't try another model when the request itself was refused", async () => {
+    generateContent.mockRejectedValue(new ApiError({ message: "bad schema", status: 400 }));
+    await expect(geminiJson(request)).rejects.toBeInstanceOf(AiProviderError);
+    expect(generateContent).toHaveBeenCalledTimes(1);
   });
 
   it("passes other failures, such as a timeout, through unchanged", async () => {

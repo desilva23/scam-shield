@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/desilva23/scam-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/desilva23/scam-shield/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/desilva23/scam-shield/actions/workflows/codeql.yml/badge.svg)](https://github.com/desilva23/scam-shield/actions/workflows/codeql.yml)
-![Tests](https://img.shields.io/badge/tests-186%20unit%20%2B%2015%20e2e-2f6b45)
+![Tests](https://img.shields.io/badge/tests-189%20unit%20%2B%2015%20e2e-2f6b45)
 ![Coverage](https://img.shields.io/badge/coverage-100%25-2f6b45)
 ![a11y](https://img.shields.io/badge/axe-0%20violations-2f6b45)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
@@ -65,11 +65,11 @@ The person this is for has just received something alarming: a KYC SMS saying th
 
 | Feature | Model | What the model does |
 | --- | --- | --- |
-| Explanation | Gemini 3.5 Flash (`@google/genai`), low thinking, JSON schema | Names the scam type and explains the trick in two plain sentences |
+| Explanation | Gemini 3.5 Flash (`@google/genai`), low thinking, JSON schema; Gemini 3.5 Flash-Lite if Flash is out of quota | Names the scam type and explains the trick in two plain sentences |
 | Extra red flags | Same call | Reports tactics the rules missed, each with a verbatim quote that the server verifies |
 | Advice | Same call | Writes do-now, don't and verify steps for this exact message; no contacts allowed |
 
-**What never reaches the model:** the score and level (computed by the rules), the helpline and reporting sites (constants), card, Aadhaar, PAN and OTP numbers (masked first). Without a key, or if Gemini fails or takes more than 12 seconds, the same contract is filled by the rule engine and built-in guidance, and the result says so.
+**What never reaches the model:** the score and level (computed by the rules), the helpline and reporting sites (constants), card, Aadhaar, PAN and OTP numbers (masked first). Without a key, or if Gemini fails or takes more than 15 seconds, the same contract is filled by the rule engine and built-in guidance, and the result says so.
 
 ### Architecture
 
@@ -77,7 +77,7 @@ The person this is for has just received something alarming: a KYC SMS saying th
 flowchart LR
   B[Browser] -- "POST /api/analyze" --> G["Guard: same origin, rate limit, 415, 32 KB cap, Zod, cache"]
   G --> R["Rule engine: normalise, links, headers, tactics, mask"]
-  R --> P["Gemini: fenced prompt, JSON schema, 12 s timeout"]
+  R --> P["Gemini: fenced prompt, JSON schema, 15 s deadline, Flash then Flash-Lite"]
   P --> V["Verdict: quotes checked, score from rules, contact guard"]
   R --> V
   V --> B
@@ -134,11 +134,11 @@ API keys only on the server; pasted links never fetched; prompt fencing and an `
 
 ### Efficiency
 
-One Gemini call per check, only on an explicit action, with a 12-second timeout and a low thinking level; identical checks served from a shared 10-minute cache; Zod Mini and lazy-loaded result panels keep the bundle small; functions in Mumbai. See [EFFICIENCY.md](EFFICIENCY.md).
+One Gemini call per check, only on an explicit action, with a 15-second deadline, a low thinking level and a fallback to Flash-Lite when Flash is out of quota; identical checks served from a shared one-hour cache; Zod Mini and lazy-loaded result panels keep the bundle small; functions in Mumbai. See [EFFICIENCY.md](EFFICIENCY.md).
 
 ### Testing
 
-186 unit tests and 15 Playwright tests, 100% coverage enforced, axe in component and browser tests, a hygiene suite that enforces the project's rules, and dedicated tests for each edge case. See [TESTING.md](TESTING.md) and [docs/TESTING.md](docs/TESTING.md).
+189 unit tests and 15 Playwright tests, 100% coverage enforced, axe in component and browser tests, a hygiene suite that enforces the project's rules, and dedicated tests for each edge case. See [TESTING.md](TESTING.md) and [docs/TESTING.md](docs/TESTING.md).
 
 ### Accessibility
 
@@ -150,8 +150,8 @@ WCAG 2.2 AA with 0 axe violations in light and dark; the verdict never relies on
 | --- | --- | --- |
 | Code quality | strictTypeChecked + stylisticTypeChecked + SonarJS at 0 findings; 0 casts; files ≤ 200 lines, functions ≤ 40; pure domain layer; shared Zod contracts; typed errors | `src/lib/domain/verdict.ts`, `src/lib/client/api.ts`, `eslint.config.mjs`, `tests/quality/hygiene.test.ts`, [CODE_QUALITY.md](CODE_QUALITY.md) |
 | Security | Server-only keys, never-fetched links, prompt fencing, score immune to the model, masking, CSP nonce, rate limits, headers, CodeQL | [SECURITY.md](SECURITY.md), `src/proxy.ts`, `src/lib/server/`, `src/lib/domain/redact.ts` |
-| Efficiency | One Gemini call per explicit check, 12 s timeout, shared cache, lazy panels, Zod Mini | [EFFICIENCY.md](EFFICIENCY.md), `src/lib/server/stores.ts`, `src/lib/ai/assess.ts` |
-| Testing | 186 unit + 15 e2e tests, 100% coverage gate, axe, hygiene suite | [docs/TESTING.md](docs/TESTING.md), `tests/`, `e2e/` |
+| Efficiency | One Gemini call per explicit check, 15 s deadline, quota fallback model, shared one-hour cache, lazy panels, Zod Mini | [EFFICIENCY.md](EFFICIENCY.md), `src/lib/server/stores.ts`, `src/lib/ai/assess.ts` |
+| Testing | 189 unit + 15 e2e tests, 100% coverage gate, axe, hygiene suite | [docs/TESTING.md](docs/TESTING.md), `tests/`, `e2e/` |
 | Accessibility | WCAG 2.2 AA, 0 axe violations in both themes, keyboard and screen-reader flows tested | [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md), `e2e/quality.spec.ts` |
 | Problem statement alignment | Every requirement delivered and tested; see [What it does](#what-it-does) | [PROBLEM_ALIGNMENT.md](PROBLEM_ALIGNMENT.md) |
 
