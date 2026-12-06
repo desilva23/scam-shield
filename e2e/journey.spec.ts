@@ -14,6 +14,15 @@ test("a KYC scam SMS is Dangerous, with every red flag tied to its words", async
   await expect(page.getByRole("code")).toHaveText("sbi-kyc-update[.]xyz/login");
 });
 
+test("the verdict scrolls to the top of the screen after a check", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await checkSample(page, "Bank KYC SMS");
+  const verdictTop = () =>
+    page.locator(".verdict").evaluate((card) => Math.round(card.getBoundingClientRect().top));
+  await expect.poll(verdictTop).toBeLessThan(40);
+  expect(await verdictTop()).toBeGreaterThanOrEqual(0);
+});
+
 test("a genuine bank OTP message stays Low risk", async ({ page }) => {
   await checkSample(page, "Genuine bank OTP");
   await expect(page.getByRole("heading", { level: 2, name: /Low risk/ })).toBeVisible();

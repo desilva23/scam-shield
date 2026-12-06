@@ -40,15 +40,19 @@ function RiskScale({ score }: Readonly<RiskScaleProps>) {
 
 export function Verdict({ analysis, note }: Readonly<VerdictProps>) {
   const { level, score, scamType, summary, kind, masked } = analysis;
+  const card = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  // A new verdict takes focus, so keyboard and screen-reader users land on it.
+  // A new verdict scrolls to the top of the screen and takes focus, so every
+  // reader lands on it: smoothly, unless they asked for less motion.
   useEffect(() => {
-    heading.current?.focus();
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    heading.current?.focus({ preventScroll: true });
   }, [analysis]);
 
   return (
-    <header className={`verdict level-${level}`}>
+    <header ref={card} className={`verdict level-${level}`}>
       <Icon name={level} className="verdict-icon" />
       <h2 id="verdict-heading" ref={heading} tabIndex={-1}>
         {LEVEL_INFO[level].label}{" "}

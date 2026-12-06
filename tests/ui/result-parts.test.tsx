@@ -14,6 +14,20 @@ import { assessWithRules } from "@/lib/ai/assess";
 const analysis = assessWithRules({ text: "Your OTP is 4821, share the OTP now", kind: "auto" });
 
 describe("Verdict", () => {
+  it("scrolls to the top of the screen smoothly and takes focus", () => {
+    const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+    render(<Verdict analysis={analysis} note="Rule-based." />);
+    expect(scroll).toHaveBeenLastCalledWith({ behavior: "smooth", block: "start" });
+    expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
+  });
+
+  it("jumps without animation when the reader prefers reduced motion", () => {
+    vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
+    const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+    render(<Verdict analysis={analysis} note="Rule-based." />);
+    expect(scroll).toHaveBeenLastCalledWith({ behavior: "auto", block: "start" });
+  });
+
   it("names the level and type, and says when personal numbers were masked", () => {
     render(<Verdict analysis={analysis} note="Rule-based." />);
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/High risk/);
@@ -46,9 +60,10 @@ describe("Specimen", () => {
     expect(screen.getByText("(red flag 1)")).toBeInTheDocument();
   });
 
-  it("highlights a quote even when no red flag claims it by number", () => {
+  it("numbers a run once even when several of one flag's quotes overlap in it", () => {
     render(<Specimen text="Act now" evidence={[["act now", "act"]]} />);
     expect(screen.getByText("Act now", { selector: "mark" })).toBeVisible();
+    expect(screen.getAllByText("(red flag 1)")).toHaveLength(1);
   });
 });
 
