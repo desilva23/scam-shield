@@ -11,6 +11,10 @@ export const KIND_LABELS: Record<KindChoice, string> = {
   conversation: "Call or chat",
 };
 
+/** An example in the empty box, so first-time visitors see what to paste. The label stays visible. */
+export const TEXT_PLACEHOLDER =
+  'e.g. "Dear customer, your SBI account will be blocked today. Update your KYC now at sbi-kyc-update.xyz"';
+
 export const CHECKED_AS: Record<ContentKind, string> = {
   message: "Checked as a message.",
   email: "Checked as an email.",

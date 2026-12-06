@@ -59,7 +59,7 @@ textarea {
 }
 
 textarea::placeholder {
-  color: var(--ink-soft);
+  color: var(--ink-faint);
 }
 
 textarea:focus-visible {

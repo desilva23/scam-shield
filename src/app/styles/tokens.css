@@ -29,6 +29,8 @@
   --line-strong: oklch(53% 0.03 268);
   --ink: oklch(95% 0.008 265);
   --ink-soft: oklch(76% 0.015 265);
+  /* Hints only, such as the example in the empty box: dimmer than text, still 5:1. */
+  --ink-faint: oklch(63% 0.015 265);
 
   /* Violet accent: a deep fill for white text, a light tint for text on dark. */
   --accent: oklch(52% 0.23 293);

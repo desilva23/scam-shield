@@ -28,6 +28,10 @@ describe("ScamShield", () => {
     const { container } = render(<ScamShield />);
     expect(screen.getByRole("heading", { name: "What Scam Shield looks for" })).toBeVisible();
     expect(screen.getByRole("radio", { name: "Detect automatically" })).toBeChecked();
+    expect(screen.getByLabelText("Paste the message, email, link or chat")).toHaveAttribute(
+      "placeholder",
+      expect.stringMatching(/^e\.g\. "Dear customer/),
+    );
     expect(await axeViolations(container)).toEqual([]);
   });
 

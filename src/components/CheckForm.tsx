@@ -3,6 +3,7 @@
 import { useState, type SubmitEvent } from "react";
 import { MAX_TEXT_CHARS, type KindChoice } from "@/lib/contracts";
 import type { Sample } from "@/lib/samples";
+import { TEXT_PLACEHOLDER } from "./copy";
 import { KindPicker } from "./KindPicker";
 import { SampleList } from "./SampleList";
 
@@ -31,6 +32,7 @@ function TextField({ text, invalid, onChange }: Readonly<TextFieldProps>) {
         name="text"
         rows={9}
         maxLength={MAX_TEXT_CHARS}
+        placeholder={TEXT_PLACEHOLDER}
         value={text}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={invalid}
