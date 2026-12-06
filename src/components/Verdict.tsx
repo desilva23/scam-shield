@@ -51,7 +51,7 @@ export function Verdict({ analysis, note }: Readonly<VerdictProps>) {
     <header className={`verdict level-${level}`}>
       <Icon name={level} className="verdict-icon" />
       <h2 id="verdict-heading" ref={heading} tabIndex={-1}>
-        {LEVEL_INFO[level].label}
+        {LEVEL_INFO[level].label}{" "}
         <span className="verdict-type">{SCAM_TYPE_INFO[scamType].label}</span>
       </h2>
       <p className="verdict-summary">{summary}</p>

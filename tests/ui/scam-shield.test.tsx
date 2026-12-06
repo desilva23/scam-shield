@@ -45,7 +45,10 @@ describe("ScamShield", () => {
   it("checks pasted text and shows the verdict, evidence and advice", async () => {
     const fetch = stubAnalyzer();
     await checkText("Urgent: share the OTP or your account will be blocked");
-    const verdict = await screen.findByRole("heading", { level: 2, name: /Dangerous/ });
+    const verdict = await screen.findByRole("heading", {
+      level: 2,
+      name: "Dangerous Phishing for your login details",
+    });
     await waitFor(() => expect(verdict).toHaveFocus());
     expect(bodyOf(fetch.mock.calls[0]?.[1])).toEqual({
       text: "Urgent: share the OTP or your account will be blocked",
